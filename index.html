@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prabakaran Kannan - Resume</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  :root {
+    --primary: #0f172a;
+    --accent: #3b82f6;
+    --accent-dark: #1d4ed8;
+    --accent-light: #dbeafe;
+    --gray-50: #f8fafc;
+    --gray-100: #f1f5f9;
+    --gray-200: #e2e8f0;
+    --gray-300: #cbd5e1;
+    --gray-400: #94a3b8;
+    --gray-500: #64748b;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1e293b;
+    --gray-900: #0f172a;
+    --white: #ffffff;
+    --gradient-1: linear-gradient(135deg, #0f172a 0%, #1e3a5f 50%, #3b82f6 100%);
+    --gradient-2: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    color: var(--gray-800);
+    background: var(--gray-100);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: var(--white);
+    box-shadow: 0 25px 50px -12px rgba(0,0,0,0.15);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* === HEADER === */
+  .header {
+    background: var(--gradient-1);
+    padding: 48px 56px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(59, 130, 246, 0.15);
+  }
+
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    right: 100px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(139, 92, 246, 0.1);
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .header-left { flex: 1; }
+
+  .name {
+    font-size: 42px;
+    font-weight: 900;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    margin-bottom: 8px;
+  }
+
+  .title {
+    font-size: 16px;
+    font-weight: 500;
+    color: #93c5fd;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    max-width: 420px;
+    line-height: 1.5;
+  }
+
+  .header-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-end;
+    padding-top: 8px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: rgba(255,255,255,0.85);
+    font-size: 12.5px;
+    font-weight: 400;
+  }
+
+  .contact-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    flex-shrink: 0;
+  }
+
+  /* === MAIN BODY === */
+  .body {
+    display: grid;
+    grid-template-columns: 245px 1fr;
+    min-height: calc(297mm - 160px);
+  }
+
+  /* === SIDEBAR === */
+  .sidebar {
+    background: var(--gray-50);
+    padding: 32px 24px;
+    border-right: 1px solid var(--gray-200);
+  }
+
+  .sidebar-section { margin-bottom: 28px; }
+
+  .sidebar-title {
+    font-size: 10px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2.5px;
+    color: var(--accent);
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  /* Skills */
+  .skill-category { margin-bottom: 14px; }
+
+  .skill-category-name {
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-500);
+    margin-bottom: 6px;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .skill-tag {
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--gray-700);
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    padding: 3px 9px;
+    border-radius: 4px;
+    line-height: 1.4;
+  }
+
+  .skill-tag.highlight {
+    background: var(--accent-light);
+    border-color: #93c5fd;
+    color: var(--accent-dark);
+    font-weight: 600;
+  }
+
+  /* Education */
+  .edu-item { margin-bottom: 16px; }
+
+  .edu-school {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--gray-800);
+    line-height: 1.3;
+  }
+
+  .edu-degree {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--gray-600);
+    margin-top: 2px;
+    line-height: 1.3;
+  }
+
+  .edu-year {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-top: 3px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Links */
+  .link-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--gray-600);
+    font-size: 11px;
+    transition: color 0.2s;
+  }
+
+  .link-item:hover { color: var(--accent); }
+
+  .link-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 6px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--accent);
+    flex-shrink: 0;
+  }
+
+  /* Highlights */
+  .highlight-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .highlight-number {
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--accent);
+    line-height: 1;
+    font-family: 'JetBrains Mono', monospace;
+    min-width: 42px;
+  }
+
+  .highlight-label {
+    font-size: 10.5px;
+    color: var(--gray-500);
+    line-height: 1.3;
+    font-weight: 500;
+  }
+
+  /* === MAIN CONTENT === */
+  .main {
+    padding: 32px 40px;
+  }
+
+  .section { margin-bottom: 28px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: var(--gradient-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-size: 15px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--gray-900);
+  }
+
+  .section-line {
+    flex: 1;
+    height: 2px;
+    background: var(--gray-200);
+    margin-left: 8px;
+  }
+
+  /* Experience */
+  .exp-item {
+    position: relative;
+    padding-left: 24px;
+    padding-bottom: 24px;
+    border-left: 2px solid var(--gray-200);
+  }
+
+  .exp-item:last-child { padding-bottom: 0; }
+
+  .exp-item::before {
+    content: '';
+    position: absolute;
+    left: -7px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--white);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 4px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .exp-role {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+
+  .exp-date {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    background: var(--accent-light);
+    padding: 2px 10px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  .exp-company {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+    margin-bottom: 2px;
+  }
+
+  .exp-location {
+    font-size: 11px;
+    color: var(--gray-400);
+    margin-bottom: 8px;
+  }
+
+  .exp-bullets { list-style: none; }
+
+  .exp-bullets li {
+    font-size: 11.5px;
+    color: var(--gray-600);
+    line-height: 1.5;
+    padding-left: 16px;
+    position: relative;
+    margin-bottom: 4px;
+  }
+
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.5;
+  }
+
+  /* Summary */
+  .summary-text {
+    font-size: 12.5px;
+    color: var(--gray-600);
+    line-height: 1.7;
+    border-left: 3px solid var(--accent);
+    padding-left: 16px;
+    font-style: italic;
+  }
+
+  /* Page 2 */
+  .page-break {
+    page-break-before: always;
+  }
+
+  /* Print */
+  @media print {
+    body { background: none; }
+    .page {
+      margin: 0;
+      box-shadow: none;
+      width: 100%;
+      min-height: 100vh;
+    }
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+</style>
+</head>
+<body>
+
+<!-- ==================== PAGE 1 ==================== -->
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-content">
+      <div class="header-left">
+        <div class="name">PRABAKARAN<br>KANNAN</div>
+        <div class="title">VP of Technology | Quantum Computing & Agentic AI</div>
+        <div class="tagline">
+          Building the post-quantum future with autonomous intelligence: open-source PQC systems, Quantum Machine Learning research, Agentic AI &amp; multi-agent orchestration platforms, and enterprise-grade cryptographic infrastructure. 20+ years of engineering leadership.
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="contact-item">
+          <span>kannanprabakaran84@gmail.com</span>
+          <div class="contact-icon">&#9993;</div>
+        </div>
+        <div class="contact-item">
+          <span>+91 9739711141</span>
+          <div class="contact-icon">&#9742;</div>
+        </div>
+        <div class="contact-item">
+          <span>Chennai, Tamil Nadu, India</span>
+          <div class="contact-icon">&#9906;</div>
+        </div>
+        <div class="contact-item">
+          <span>linkedin.com/in/prabakaran-kannan</span>
+          <div class="contact-icon">in</div>
+        </div>
+        <div class="contact-item">
+          <span>github.com/yazhsab</span>
+          <div class="contact-icon">&#9783;</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+      <!-- Highlights -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Career Highlights</div>
+        <div class="highlight-item">
+          <div class="highlight-number">QML</div>
+          <div class="highlight-label">Research Scholar, Quantum ML at NIT Puducherry</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-number">PQC</div>
+          <div class="highlight-label">Open-source Post-Quantum Cryptography systems (QBITEL)</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-number">AAI</div>
+          <div class="highlight-label">Agentic AI & LLM Multi-Agent Orchestration for fintech</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-number">OSS</div>
+          <div class="highlight-label">Creator of QBITEL Bridge (16+ AI Agents) & QBITEL EdgeOS</div>
+        </div>
+        <div class="highlight-item">
+          <div class="highlight-number">20+</div>
+          <div class="highlight-label">Years in Software Engineering & Leadership</div>
+        </div>
+      </div>
+
+      <!-- Core Skills -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Core Skills</div>
+        <div class="skill-category">
+          <div class="skill-category-name">Quantum Computing</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Quantum ML</span>
+            <span class="skill-tag highlight">PQC</span>
+            <span class="skill-tag highlight">ML-KEM (Kyber)</span>
+            <span class="skill-tag highlight">ML-DSA (Dilithium)</span>
+            <span class="skill-tag highlight">VQC / QKernels</span>
+            <span class="skill-tag highlight">PQC-TLS</span>
+            <span class="skill-tag">NIST FIPS 203/204</span>
+            <span class="skill-tag">Embedded PQC</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-category-name">AI & ML</div>
+          <div class="skill-tags">
+            <span class="skill-tag highlight">Agentic AI</span>
+            <span class="skill-tag highlight">LLM / RAG</span>
+            <span class="skill-tag highlight">LangChain</span>
+            <span class="skill-tag highlight">LangGraph</span>
+            <span class="skill-tag">CrewAI</span>
+            <span class="skill-tag">AutoGen</span>
+            <span class="skill-tag">Multi-Agent Orch.</span>
+            <span class="skill-tag">NLP</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-category-name">Engineering</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Rust</span>
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">Go</span>
+            <span class="skill-tag">Java / J2EE</span>
+            <span class="skill-tag">Spring Boot</span>
+            <span class="skill-tag">Kubernetes</span>
+            <span class="skill-tag">Apache Kafka</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <div class="skill-category-name">Architecture</div>
+          <div class="skill-tags">
+            <span class="skill-tag">Enterprise Arch</span>
+            <span class="skill-tag">Microservices</span>
+            <span class="skill-tag">Embedded Systems</span>
+            <span class="skill-tag">Full Stack</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div class="sidebar-section">
+        <div class="sidebar-title">Education</div>
+        <div class="edu-item">
+          <div class="edu-school">NIT Puducherry</div>
+          <div class="edu-degree">Research Scholar, Quantum Machine Learning</div>
+          <div class="edu-year">2023 - Present</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-school">Anna University</div>
+          <div class="edu-degree">M.E. in Computer Science Engineering</div>
+          <div class="edu-year">2020 - 2022</div>
+        </div>
+        <div class="edu-item">
+          <div class="edu-school">Anna University</div>
+          <div class="edu-degree">B.E. in Electronics & Communication Engineering</div>
+          <div class="edu-year">2001 - 2005</div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+      <!-- Summary -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">&#9733;</div>
+          <div class="section-title">Profile</div>
+          <div class="section-line"></div>
+        </div>
+        <div class="summary-text">
+          Quantum computing researcher and Agentic AI architect with 20+ years of engineering leadership. Currently pursuing Quantum Machine Learning research at NIT Puducherry while leading technology strategy at Innoviti Technologies. Creator of open-source post-quantum cryptography platforms (QBITEL Bridge & QBITEL EdgeOS) that bring NIST-standardized PQC and AI-powered autonomous agents to enterprise legacy systems and critical infrastructure. Pioneering the convergence of Quantum ML, Post-Quantum Cryptography, and Agentic AI multi-agent orchestration to build quantum-safe, autonomously intelligent financial services platforms.
+        </div>
+      </div>
+
+      <!-- Open Source Projects -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">&#9783;</div>
+          <div class="section-title">Open Source Projects</div>
+          <div class="section-line"></div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">QBITEL Bridge &mdash; AI-Powered Post-Quantum Security Platform</div>
+            <div class="exp-date">github.com/yazhsab/qbitel-bridge</div>
+          </div>
+          <div class="exp-company">Apache 2.0 | Rust + Python + Go + React/TypeScript</div>
+          <ul class="exp-bullets">
+            <li>Enterprise-grade platform that modernizes legacy systems using AI-driven protocol discovery and NIST Level 5 post-quantum cryptography (ML-KEM Kyber-1024, ML-DSA Dilithium-5)</li>
+            <li>Agentic AI engine with 16+ specialized autonomous agents using LLM-powered multi-agent orchestration, confidence-driven execution (auto-execute &gt;95%, escalate &lt;50%), and zero-touch security response in sub-1-second (900x faster than manual SOC)</li>
+            <li>AI protocol discovery engine reverse-engineers undocumented legacy protocols from raw traffic using Transformer classification, PCFG grammar inference, and BiLSTM-CRF field detection with 89%+ accuracy</li>
+            <li>Polyglot 4-layer architecture: Rust data plane (PQC-TLS, DPDK), Python AI engine (LLM inference, multi-agent orchestration), Go control plane (OPA policies), React dashboard</li>
+            <li>On-premise LLM support (Ollama-first) for air-gapped environments; domain-optimized PQC for banking (10K+ TPS), healthcare (64KB devices), automotive (sub-10ms), aviation (600bps)</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">QBITEL EdgeOS &mdash; Quantum-Safe Embedded Operating System</div>
+            <div class="exp-date">github.com/yazhsab/qbitel-edgeos</div>
+          </div>
+          <div class="exp-company">Apache 2.0 | Rust (no_std) | ARM Cortex-M + RISC-V</div>
+          <ul class="exp-bullets">
+            <li>Embedded OS protecting critical infrastructure devices (power grids, railways, defense) against quantum computing threats using NIST FIPS 203/204 compliant cryptography</li>
+            <li>Full PQC stack: ML-KEM-768 key encapsulation, ML-DSA-65 digital signatures, FN-DSA-512, AES-256-GCM, SHA3-256 with constant-time operations and zero secret-dependent branching</li>
+            <li>10-crate Rust workspace including secure bootloader, preemptive kernel with MPU/PMP isolation, hardware-rooted identity (PUF/eFUSE), and mesh networking (LoRa, 802.15.4, BLE)</li>
+            <li>Targets STM32H7/U5 (ARM Cortex-M7/M33) and SiFive FE310 (RISC-V); minimum 512KB flash, 128KB RAM with OTA A/B updates and Shamir secret sharing for key rotation</li>
+            <li>Aligned with IEC 62443, EN 50129/50159, IEC 62351, and Common Criteria EAL4+ for industrial, railway, and power grid compliance</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Experience -->
+      <div class="section">
+        <div class="section-header">
+          <div class="section-icon">&#9670;</div>
+          <div class="section-title">Experience</div>
+          <div class="section-line"></div>
+        </div>
+
+        <!-- Innoviti VP -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Vice President of Technology</div>
+            <div class="exp-date">Sep 2024 - Present</div>
+          </div>
+          <div class="exp-company">Innoviti Technologies</div>
+          <div class="exp-location">Chennai, India</div>
+          <ul class="exp-bullets">
+            <li>Driving technology vision and strategy for India's leading digital payment and lending solutions provider</li>
+            <li>Spearheading Post-Quantum Cryptography (PQC) readiness initiative, evaluating NIST-standardized lattice-based algorithms (CRYSTALS-Kyber, CRYSTALS-Dilithium) to future-proof payment transaction encryption and digital signature infrastructure against quantum threats</li>
+            <li>Architecting a PQC migration roadmap for secure payment gateways, transitioning TLS/SSL handshakes and HSM-based key management to hybrid classical-quantum-resistant cryptographic schemes ensuring RBI and PCI-DSS compliance</li>
+            <li>Applying Quantum Machine Learning (QML) research to develop quantum-enhanced fraud detection models using variational quantum circuits and quantum kernel methods, improving anomaly detection accuracy in high-volume UPI and card transaction streams</li>
+            <li>Leading R&D on quantum-inspired optimization algorithms for real-time payment routing and merchant settlement, reducing transaction latency and optimizing interchange fee structures across multi-bank acquiring networks</li>
+            <li>Architecting Agentic AI multi-agent systems using LangGraph and CrewAI for autonomous payment reconciliation, intelligent dispute resolution, and self-healing transaction workflows that reduce manual intervention by orchestrating specialized LLM agents across the payment lifecycle</li>
+            <li>Building LLM-powered RAG pipelines over regulatory documents (RBI circulars, PCI-DSS standards, NPCI guidelines) to enable real-time compliance checking, automated audit trail generation, and intelligent policy Q&A for merchant onboarding teams</li>
+            <li>Deploying autonomous AI agents for intelligent lending decisioning - credit underwriting agents that chain LLM reasoning with risk model outputs, KYC verification agents with document understanding, and conversational payment interfaces using LangChain tool-calling and function orchestration</li>
+            <li>Championed data engineering transformation, building scalable infrastructure that enhanced digital wallet and payment capabilities with real-time risk scoring pipelines and LLM-driven anomaly summarization</li>
+          </ul>
+        </div>
+
+        <!-- Innoviti AVP -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Associate Vice President - Technology</div>
+            <div class="exp-date">Oct 2022 - Oct 2024</div>
+          </div>
+          <div class="exp-company">Innoviti Technologies</div>
+          <div class="exp-location">Chennai, India</div>
+          <ul class="exp-bullets">
+            <li>Spearheaded the rollout of a cutting-edge fintech wallet, leading a specialized retail product engineering team</li>
+            <li>Leveraged advanced analytics to derive actionable insights on customer behavior, boosting operational efficiency through real-time and batch data processing</li>
+          </ul>
+        </div>
+
+        <!-- Paperflite -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Director of Engineering</div>
+            <div class="exp-date">Apr 2022 - Nov 2022</div>
+          </div>
+          <div class="exp-company">Paperflite</div>
+          <div class="exp-location">Chennai, India</div>
+          <ul class="exp-bullets">
+            <li>Led a high-performing engineering team to develop and scale SaaS solutions for high-volume transactions</li>
+            <li>Delivered significant enhancements in product scalability and operational efficiency</li>
+            <li>Championed data resiliency measures to protect financial data integrity, enhancing platform reliability</li>
+          </ul>
+        </div>
+
+        <!-- SCB -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">AVP - Technology & Innovation</div>
+            <div class="exp-date">Feb 2021 - Apr 2022</div>
+          </div>
+          <div class="exp-company">Standard Chartered Bank</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>Pioneered enterprise applications for Credit, Risk, and Corporate management using Spring Boot microservices and Kubernetes on IBM OpenShift</li>
+            <li>Led data resiliency projects ensuring integrity and quick access to vital financial data</li>
+          </ul>
+        </div>
+
+        <!-- Innoviti EA -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Enterprise Architect</div>
+            <div class="exp-date">Apr 2020 - Feb 2021</div>
+          </div>
+          <div class="exp-company">Innoviti Payment Solutions</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>Deployed robust, large-scale fintech payment infrastructures using Spring Boot and Kubernetes for high-throughput, secure transaction processing</li>
+            <li>Designed real-time payment solutions including EFT, UPI, EMI, and BQR systems</li>
+            <li>Achieved seamless UPI integration with HDFC, ICICI, AXIS, and YES Bank</li>
+          </ul>
+        </div>
+
+        <!-- Ola -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Engineering Manager</div>
+            <div class="exp-date">Feb 2017 - Apr 2020</div>
+          </div>
+          <div class="exp-company">Ola Cabs</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>Pioneered predictive analytics with ML, leveraging Scikit-learn and Keras to refine products and user experiences</li>
+            <li>Launched real-time analytics platform with Apache Kafka for transaction monitoring</li>
+            <li>Championed adoption of machine learning and NLP technologies for financial strategy optimization</li>
+          </ul>
+        </div>
+
+        <!-- FICO -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Solution Integration Lead Engineer</div>
+            <div class="exp-date">Mar 2013 - Feb 2017</div>
+          </div>
+          <div class="exp-company">FICO</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>Managed full project life-cycle with Java/J2EE & Python</li>
+            <li>Developed Java-based dataflow interface with Apache Kafka</li>
+            <li>Built end-user portal with Python and Flask</li>
+          </ul>
+        </div>
+
+        <!-- TCS 2 -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">IT Analyst</div>
+            <div class="exp-date">Jun 2011 - Mar 2013</div>
+          </div>
+          <div class="exp-company">Tata Consultancy Services</div>
+          <div class="exp-location">Chennai, India</div>
+          <ul class="exp-bullets">
+            <li>Managed full project life-cycles including analysis, design, and development using Java/J2EE, Voice XML, and JavaScript</li>
+            <li>Developed web service-based application integration</li>
+          </ul>
+        </div>
+
+        <!-- Accenture -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Senior Software Engineer</div>
+            <div class="exp-date">Nov 2008 - Jun 2011</div>
+          </div>
+          <div class="exp-company">Accenture</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>Application development with Peripro and Cisco ICM platforms</li>
+            <li>Database integration using JDBC</li>
+          </ul>
+        </div>
+
+        <!-- TCS 1 -->
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-role">Assistant Systems Engineer</div>
+            <div class="exp-date">Mar 2006 - Nov 2008</div>
+          </div>
+          <div class="exp-company">Tata Consultancy Services</div>
+          <div class="exp-location">Bengaluru, India</div>
+          <ul class="exp-bullets">
+            <li>VXML-based IVR application development</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
